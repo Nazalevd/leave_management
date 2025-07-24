@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yeni Çalışan Ekle</title>
+    <style>
+        body { font-family: sans-serif; padding: 2em; }
+        label { display: block; margin-top: 1em; }
+        button { margin-top: 1em; }
+    </style>
+</head>
+<body>
+    <h1>Yeni Çalışan Ekle</h1>
+
+    <form action="/add" method="POST">
+     <!-- action="/add" Form gönderildiğinde, içindeki verilerin app.py'deki /add adresine yollanacağını söyler.
+    method="POST" Verilerin URL'de görünmeden, arka planda güvenli bir şekilde gönderilmesini sağlar.
+    Formlar için standart ve doğru yöntem budur.-->
+   
+        <label for="first_name">Adı:</label>
+        <input type="text" id="first_name" name="first_name" required>
+        <br>
+        
+        <label for="last_name">Soyadı:</label>
+        <input type="text" id="last_name" name="last_name" required>
+        <br>
+        
+        <button type="submit">Çalışanı Ekle</button>
+        <!-- type="submit" Bir link oluşturur. href özelliği, tıklandığında hangi adrese gidileceğini belirtir-->
+    </form>
+    <br>
+    <a href="/">Ana Listeye Geri Dön</a>
+</body>
+</html>

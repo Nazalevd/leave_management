@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Çalışan Bilgileri{% endblock %}
+
+{% block content %}
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <!-- d-flex: Flexbox düzeni kullanır. justify-content-between: İçerikleri yatayda iki kenara yayar.
+        align-items-center: İçerikleri dikeyde ortalar. -->
+
+        <h1>{{ employee['first_name'] }} {{ employee['last_name'] }}</h1>
+
+        <h4>Kalan İzin: <span class="badge bg-success">{{ employee['remaining_leave_days'] }} gün</span></h4>
+        <!-- badge: Küçük etiketler oluşturur.--- bg-success: Yeşil arka plan rengi verir. -->
+    </div>
+    <hr>
+
+    <div class="row">
+        <!-- row: Bootstrap'ın satır sınıfı, sütunları yatay olarak hizalar. -->
+
+        {% if session.user_id == employee['user_id'] %}
+        <div class="col-md-5">
+
+            <h3>Yeni İzin Talebi Oluştur</h3>
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label for="start_date" class="form-label">Başlangıç Tarihi:</label>
+                    <input type="date" name="start_date" id="start_date" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="end_date" class="form-label">Bitiş Tarihi:</label>
+                    <input type="date" name="end_date" id="end_date" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-outline-primary btn-animasyonlu">Talep Gönder</button>
+
+            </form>
+
+        </div>
+
+        <div class="col-md-7">
+   
+            <h3>Geçmiş İzin Taleplerim</h3>
+            
+            {% if requests %}
+            <!-- Eğer 'requests' listesi boş değilse... -->
+            
+                <ul class="list-group">
+                <!-- list-group: Bootstrap'ın liste grubu sınıfı, liste öğelerini görsel olarak düzenler. -->
+
+                {% for req in requests %}
+                <!-- Listedeki her bir talep (req) için döngü başlat -->
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <!--justify-content-between: İçerikleri yatayda iki kenara yayar. align-items-center: İçerikleri dikeyde ortalar. -->
+
+                        {{ req['start_date'] }} - {{ req['end_date'] }}
+                        <span class="badge 
+                        {% if req['status'] == 'Onaylandı' %} bg-success
+                        {% elif req['status'] == 'Reddedildi' %} bg-danger
+                        {% else %} bg-warning text-dark {% endif %}">
+                        {{ req['status'] }}
+                        </span>
+                        <!-- Talebin durumuna göre renkli bir etiket (badge) göster -->
+
+                    </li>
+
+                    {% endfor %}
+                </ul>
+
+                {% else %}
+                <div class="alert alert-info">
+                    <!-- Eğer 'requests' listesi boşsa, bu mesajı göster -->
+                    Bu çalışana ait geçmiş bir izin talebi bulunamadı.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+         {% else %}
+        <div class="col-md-12">
+
+            <h3>Geçmiş İzin Talepleri</h3>
+            
+            {% if requests %}
+            <!-- Eğer 'requests' listesi boş değilse... -->
+            
+                <ul class="list-group">
+
+                {% for req in requests %}
+                <!-- Listedeki her bir talep (req) için döngü başlat -->
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ req['start_date'] }} - {{ req['end_date'] }}
+                        <span class="badge 
+                        {% if req['status'] == 'Onaylandı' %} bg-success
+                        {% elif req['status'] == 'Reddedildi' %} bg-danger
+                        {% else %} bg-warning text-dark {% endif %}">
+                        {{ req['status'] }}
+                        </span>
+                    </li>
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+            <!-- Eğer 'requests' listesi boşsa, bu mesajı göster -->
+
+            <div class="alert alert-info">
+                Bu çalışana ait geçmiş bir izin talebi bulunamadı.
+            </div>
+            {% endif %}
+
+        </div>
+        {% endif %}
+
+    </div>
+
+{% endblock %}

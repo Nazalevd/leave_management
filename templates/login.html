@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Sisteme Giriş{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+
+    <div class="col-md-5">
+        <div class="card">
+            <!-- card: Bootstrap'ın kart bileşeni, içeriği kutu içinde gösterir. -->
+
+                <h3 class="card-title text-center">Giriş Yapın</h3>
+               
+                <p class="text-center text-muted mb-4">Kullanıcı adınızı ve şifrenizi girin.   
+                <!-- text-muted: Metni soluklaştırır. -->
+                </p> 
+
+                <form method="POST">
+
+                    <div class="mb-3">
+                        <input type="text" name="username" id="username" class="form-control" placeholder="Kullanıcı Adınız" required>
+                    </div>
+
+                    <div class="mb-3">    
+                        <input type="password" name="password" id="password" class="form-control" placeholder="Şifreniz" required>
+                    </div>
+
+                    <div class="d-grid">
+                        <!-- d-grid: Butonun tam genişlikte olmasını sağlar. -->
+                        <button type="submit" class="btn btn-outline-primary btn-animasyonlu">Giriş Yap</button>
+                    </div>
+
+                </form>
+
+                <div class="text-center mt-3">
+                    <p>Hesabınızı aktive etmek için <a href="{{ url_for('activate_step1') }}">tıklayın</a>.</p>
+                </div>
+
+            </div>
+
+        </div>
+        
+    </div>
+
+{% endblock %}

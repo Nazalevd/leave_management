@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Çalışanı Düzenle</title>
+    <style>
+        body { font-family: sans-serif; padding: 2em; }
+        label { display: block; margin-top: 1em; }
+        input { width: 200px; padding: 5px; }
+        button { margin-top: 1em; }
+    </style>
+</head>
+<body>
+    <h1>Çalışanı Düzenle</h1>
+
+    <form method="POST">
+        <label for="first_name">Adı:</label>
+        <input type="text" name="first_name"
+               value="{{ employee['first_name'] }}" required>
+        <br>
+        
+        <label for="last_name">Soyadı:</label>
+        <input type="text" name="last_name"
+               value="{{ employee['last_name'] }}" required>
+        <br>
+        
+        <button type="submit">Değişiklikleri Kaydet</button>
+    </form>
+    <br>
+    <a href="{{ url_for('index') }}">Ana Listeye Geri Dön</a>
+</body>
+</html>

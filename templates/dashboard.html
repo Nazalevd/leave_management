@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Kontrol Paneli{% endblock %}
+
+{% block content %}
+
+    {%if session.role =='admin'%}
+    <!-- Eğer kullanıcı admin rolündeyse, kontrol paneli için özel bir mesaj göster -->
+
+    <div class="alert alert-info">
+        <strong> Hoşgeldiniz!</strong> Yönetici olarak giriş yaptınız.
+    </div>
+    
+    {% else %}
+    <!-- Eğer kullanıcı admin değilse, genel bir hoş geldiniz mesajı göster -->
+    
+            <div class="alert alert-light">
+                <strong>İzin Yönetim Sistemine Hoş Geldiniz.</strong>
+            </div>
+
+    {% endif %}
+{% endblock %}

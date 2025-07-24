@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Onay Bekleyen İzinler{% endblock %}
+{% block content %}
+
+    <h1 class="mb-4">Onay Bekleyen İzin Talepleri</h1>
+
+    {% if requests %}
+    <!-- Eğer onay bekleyen talepler varsa, tabloyu göster -->
+
+        <table class="table table-hover">
+
+            <thead class="table-light">
+
+                <tr>
+                    <th>Çalışan</th>
+
+                    <th>İstenen Tarih Aralığı</th>
+
+                    <th>İşlem</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+                {% for req in requests %}
+                <!-- Her bir onay bekleyen talep için döngü başlat -->
+
+                    <tr>
+                        <td>{{ req['first_name'] }} {{ req['last_name'] }}</td>
+                        <!-- Çalışanın adını ve soyadını gösterir. -->
+
+                        <td>{{ req['start_date'] }} - {{ req['end_date'] }}</td>
+                        <!-- Talep edilen tarih aralığını gösterir. -->
+
+                        <td>
+                            <form action="{{ url_for('handle_request', request_id=req.id) }}" method="POST" style="display: inline;">                                
+                                <input type="hidden" name="action" value="approve">
+                                <button type="submit" class="btn btn-success btn-sm">Onayla</button>
+                            </form>
+
+                            <form action="{{ url_for('handle_request', request_id=req.id) }}" method="POST" style="display: inline;">
+                                <input type="hidden" name="action" value="reject">
+                                <button type="submit" class="btn btn-danger btn-sm">Reddet</button>
+                            </form>
+                        </td>
+
+                    </tr>
+                    
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    {% else %}   
+    <!-- Eğer onay bekleyen talep yoksa bu mesajı göster -->
+        <div class="alert alert-info">
+            Onay bekleyen yeni bir izin talebi bulunmuyor.
+        </div>
+
+    {% endif %}
+    
+{% endblock %}
