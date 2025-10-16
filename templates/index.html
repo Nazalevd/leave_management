@@ -1,105 +1,44 @@
-<<<<<<< HEAD
-{%extends "base.html" %}
+{% extends "base.html" %}
 
 {% block title %}Çalışan Listesi{% endblock %} 
+
 {% block content%}
-
-    <h1>Çalışan Listesi</h1>
-
-        <div class="table-responsive">
-             <!-- responsive tabloyu küçük ekranlarda kaydırılabilir hale getirir. -->
-            <table class="table table-hover">
-            <!--table-hover: Satırların üzerine gelindiğinde arka plan rengini değiştirir. -->
-
-                <thead class="table-light">
-
-                    <tr>
-                        <th>Personel Numarası</th>
-
-                        <th>Ad</th>
-
-                        <th>Soyad</th>
-
-                        <th>Kalan İzin Günü</th>
-
-                    </tr>
-
-                </thead >
-
-                <tbody>
-                    {% for employee in employees %}
-                    <!-- employees listesindeki her bir çalışan için döngü başlat -->
-
-                    <tr>
-                        <td>{{ employee['personnel_number'] }}
-                        </td>
-
-                        <td>
-                            <a href="{{ url_for('employee_detail', id=employee['id']) }}">{{ employee['first_name'] }}
-                            <!-- Çalışanın adını gösterir. Eğer kullanıcı bu isme tıklarsa, çalışan detay sayfasına yönlendirilir. -->
-                            </a>
-                        </td>
-
-                        <td>{{ employee['last_name'] }}</td>
-
-                        <td>{{ employee['remaining_leave_days'] }}</td>
-                    
-                    </tr>
-
-                    {% endfor %}
-                </tbody>
-
-            </table>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Çalışan Listesi</h1>
+        <div>
+            <a href="{{ url_for('add') }}" class="btn btn-primary btn-animasyonlu">Yeni Çalışan Ekle</a>
         </div>
+    </div>
 
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Personel Numarası</th>
+                    <th>Ad</th>
+                    <th>Soyad</th>
+                    <th>Kalan İzin Günü</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for employee in employees %}
+                <tr>
+                    <td>{{ employee['personnel_number'] }}</td>
+                    <td>
+                        <a href="{{ url_for('employee_detail', id=employee['id']) }}">{{ employee['first_name'] }}</a>
+                    </td>
+                    <td>{{ employee['last_name'] }}</td>
+                    <td>{{ employee['remaining_leave_days'] }}</td>
+                    <td>
+                        <a href="{{ url_for('edit', id=employee['id']) }}" class="btn btn-secondary btn-sm">Düzenle</a>
+                        <form action="{{ url_for('delete', id=employee['id']) }}" method="POST" onsubmit="return confirm('Bu çalışanı silmek istediğinizden emin misiniz?');" style="display: inline;">
+                            <input type="submit" value="Sil" class="btn btn-danger btn-sm">
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}
-=======
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <title>Çalışan Listesi</title>
-    <style>
-        body { font-family: sans-serif; padding: 2em; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #b1a9a9; padding: 8px; text-align: left; }
-        th { background-color: #bdc4cb; }
-    </style>
-</head>
-<body>
-    <h1>Çalışan Listesi</h1>
-    <p><a href="{{ url_for('add') }}">Yeni Çalışan Ekle</a></p>
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Ad</th>
-                <th>Soyad</th>
-                <th>Kalan İzin Günü</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for employee in employees %}
-            <tr>
-                <td>{{ employee['id'] }}</td>
-                <td>{{ employee['first_name'] }}</td>
-                <td>{{ employee['last_name'] }}</td>
-                <td>{{ employee['remaining_leave_days'] }}</td>
-                <td>
-                    <a href="{{ url_for('edit', id=employee['id']) }}">Düzenle</a>
-                    <form action="{{ url_for('delete', id=employee['id']) }}" method="POST" class="delete-form">
-                    <!--url_for('delete',): Flask'e der ki: app.py içinde delete adıyla
-                    tanımlanmış olan fonksiyonun URL'ini bul.
-                    id=employee['id']) delete fonksiyonuna hangi çalışanın silineceğini
-                    bildirmek için o anki döngüdeki çalışanın ID'sini (employee['id']) de gönderiyoruz
-                     -->    
-                     <button type="submit">Sil</button>
-                    </form>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</body>
-</html>
->>>>>>> 1f3887fda3cba44cb2ebbb6ed7c54152ba444a48

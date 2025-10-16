@@ -1,22 +1,70 @@
 {% extends "base.html" %}
-
 {% block title %}Kontrol Paneli{% endblock %}
-
 {% block content %}
-
-    {%if session.role =='admin'%}
-    <!-- Eğer kullanıcı admin rolündeyse, kontrol paneli için özel bir mesaj göster -->
-
-    <div class="alert alert-info">
-        <strong> Hoşgeldiniz!</strong> Yönetici olarak giriş yaptınız.
-    </div>
-    
-    {% else %}
-    <!-- Eğer kullanıcı admin değilse, genel bir hoş geldiniz mesajı göster -->
-    
-            <div class="alert alert-light">
-                <strong>İzin Yönetim Sistemine Hoş Geldiniz.</strong>
+    <h1 class="mb-4">Kontrol Paneli</h1>
+    {% if session.role == 'admin' %}
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card text-white bg-primary h-100"> <!--h100 sınıfı ile kartların aynı yükseklikte olması sağlanır-->
+                    <div class="card-body">
+                        <h5 class="card-title">Toplam Çalışan</h5>
+                        <p class="card-text display-4">{{ total_employees }}</p>
+                    </div>
+                </div>
             </div>
+            <div class="col-md-4 mb-4">
+                <a href="{{ url_for('pending_requests') }}" class="text-decoration-none">
+                    <div class="card text-white bg-warning h-100 btn-animasyonlu">
+                        <div class="card-body">
+                            <h5 class="card-title">Onay Bekleyen Talepler</h5>
+                            <p class="card-text display-4">{{ pending_count }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 mb-4">
+                 </div>
+        </div>
 
-    {% endif %}
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <h3>Bugün İzinli Olanlar</h3>
+                {% if on_leave_today %}
+                    <ul class="list-group">
+                        {% for employee in on_leave_today %}
+                            <li class="list-group-item">{{ employee['first_name'] }} {{ employee['last_name'] }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="alert alert-secondary">Bugün izinli çalışan bulunmuyor.</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h3>Genel İzin Takvimi</h3>
+                <p class="text-muted">Tüm çalışanların onaylanmış izinlerini gösterir.</p>
+                <div id="admin-calendar"></div>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() { // Takvim için JS kodu
+                var calendarEl = document.getElementById('admin-calendar'); // Takvim elemanı seçildi
+                var calendar = new FullCalendar.Calendar(calendarEl, {
+                    locale: 'tr',
+                    initialView: 'dayGridMonth',
+                    headerToolbar: {
+                        left: 'prev,next today',
+                        center: 'title',
+                        right: 'dayGridMonth,dayGridWeek,dayGridDay'
+                    },// Takvim başlığı ve araç çubuğu ayarları
+                    events: "{{ url_for('api_all_leaves') }}"
+                });// Takvim oluşturuldu ve olaylar yüklendi
+                calendar.render();
+            });
+        </script>
+    {% else %}
+        {% endif %}
 {% endblock %}

@@ -4,25 +4,23 @@ connection = sqlite3.connect('veritabani.db')
 cursor = connection.cursor()
 
 sample_employees = [
-<<<<<<< HEAD
-    ('1001','Ahmet', 'Yılmaz', 20),
-    ('1002','Mehmet', 'Demir', 20),
-    ('1003','Ayşe', 'Kara', 20),
-    ('1004','Ceren', 'Aktuğ', 20),
+    ('1001', 'Ahmet', 'Yılmaz', 20),
+    ('1002', 'Mehmet', 'Demir', 20),
+    ('1003', 'Ayşe', 'Kara', 20),
+    ('1004', 'Ceren', 'Aktuğ', 20),
+]
 
-]
-cursor.executemany(
-    'INSERT INTO employees (personnel_number, first_name, last_name, remaining_leave_days) VALUES (?, ?, ?, ?)',
-=======
-    ('Ahmet', 'Yılmaz', 20),
-    ('Mehmet', 'Demir', 15),
-    ('Ayşe', 'Kara', 18),
-]
-cursor.executemany(
-    'INSERT INTO employees (first_name, last_name, remaining_leave_days) VALUES (?, ?, ?)',
->>>>>>> 1f3887fda3cba44cb2ebbb6ed7c54152ba444a48
-      sample_employees)
+for personnel_number, first_name, last_name, leave_days in sample_employees:
+    try:
+
+        user_cursor = cursor.execute('INSERT INTO users (username) VALUES (?)', (personnel_number,))
+        new_user_id = user_cursor.lastrowid
+    
+        cursor.execute('INSERT INTO employees (personnel_number, first_name, last_name, remaining_leave_days, user_id) VALUES (?, ?, ?, ?, ?)',
+                     (personnel_number, first_name, last_name, leave_days, new_user_id))
+    except sqlite3.IntegrityError:
+        print(f"'{personnel_number}' numaralı personel veya kullanıcı zaten mevcut. Atlanıyor.")
 
 connection.commit()
-print("Örnek veriler başarıyla eklendi.")
+print("Örnek veriler ve kullanıcı hesapları başarıyla eklendi.")
 connection.close()
